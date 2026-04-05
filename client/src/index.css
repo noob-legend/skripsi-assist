@@ -1,0 +1,248 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  /* Font default */
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Untuk konten skripsi */
+  .font-times {
+    font-family: 'Times New Roman', Times, serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full hover:bg-gray-500;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-blue-200 text-blue-900;
+  }
+}
+
+/* ============================================
+   CUSTOM COMPONENTS
+   ============================================ */
+
+@layer components {
+  /* Container custom */
+  .container-custom {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Prose untuk konten skripsi */
+  .prose-skripsi {
+    @apply font-times text-justify leading-relaxed;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .prose-skripsi h1 {
+    @apply text-xl font-bold text-center uppercase mb-6;
+  }
+
+  .prose-skripsi h2 {
+    @apply text-lg font-bold mt-6 mb-3;
+  }
+
+  .prose-skripsi h3 {
+    @apply text-base font-semibold mt-4 mb-2;
+  }
+
+  .prose-skripsi p {
+    @apply mb-3;
+  }
+
+  /* Card styles */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Input focus */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@layer utilities {
+  /* Slide in from right (untuk toast) */
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  /* Fade in (untuk modal) */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  /* Slide up (untuk modal content) */
+  @keyframes slide-up {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  /* Spin (untuk loading) */
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Pulse (untuk efek perhatian) */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Bounce (untuk efek interaktif) */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-bounce {
+    animation: bounce 0.5s ease-in-out;
+  }
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+/* Mobile first - default untuk mobile */
+@media (max-width: 640px) {
+  .container-custom {
+    @apply px-3;
+  }
+  
+  .prose-skripsi {
+    font-size: 11pt;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container-custom {
+    @apply px-5;
+  }
+}
+
+/* ============================================
+   PRINT STYLES (untuk PDF/DOC)
+   ============================================ */
+
+@media print {
+  /* Sembunyikan elemen yang tidak perlu saat print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Atur margin untuk print */
+  @page {
+    margin: 2.5cm;
+  }
+
+  /* Reset warna background */
+  body {
+    background: white;
+    color: black;
+  }
+
+  /* Pastikan teks hitam saat print */
+  * {
+    color: black !important;
+    background: transparent !important;
+  }
+}
+
+/* ============================================
+   DARK MODE (Opsional - untuk masa depan)
+   ============================================ */
+
+/* .dark {
+  @apply bg-gray-900 text-gray-100;
+}
+
+.dark .bg-white {
+  @apply bg-gray-800;
+}
+
+.dark .border-gray-200 {
+  @apply border-gray-700;
+}
+
+.dark .text-gray-600 {
+  @apply text-gray-400;
+} */
